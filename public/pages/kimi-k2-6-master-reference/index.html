@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kimi K2.6 Master Reference | Jarvis Wiki</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+  body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  .prose pre { background: #0a0a0f !important; border: 1px solid #1f2937; }
+  .prose code { background: #1e293b; padding: 2px 6px; border-radius: 4px; color: #a7f3d0; }
+  .glow { box-shadow: 0 0 30px rgba(16, 185, 129, 0.15); }
+</style>
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-slate-100 min-h-screen">
+  <header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center font-bold text-slate-950">J</div>
+        <span class="font-semibold text-lg">Jarvis Wiki</span>
+      </a>
+      <nav class="flex gap-6 text-sm text-slate-400">
+        <a href="/" class="hover:text-emerald-400">Index</a>
+        <a href="/changelog.html" class="hover:text-emerald-400">Changelog</a>
+        <a href="/skills.html" class="hover:text-emerald-400">Skills</a>
+        <a href="/agents.html" class="hover:text-emerald-400">Agents</a>
+        <a href="/integrations.html" class="hover:text-emerald-400">Integrations</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-10">
+    <article class="glow rounded-2xl bg-slate-900/50 border border-slate-800 p-8 md:p-12 backdrop-blur">
+      <div class="flex items-center gap-3 mb-4 text-xs">
+        <span class="px-2 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">integrations</span>
+        <span class="text-slate-500">2026-05-17 21:22 UTC</span>
+        <span class="text-slate-500">Source goal: <code class="text-cyan-400">research-kimi-docs-full-ingest</code></span>
+      </div>
+      <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent mb-8">Kimi K2.6 Master Reference</h1>
+      <div class="prose prose-invert prose-emerald max-w-none">
+        <div class="my-6 p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
+  <p class="m-0 text-emerald-100">Kimi K2.6 is Moonshot AI's latest flagship multimodal model featuring a 256K context window, native reasoning with optional thinking mode, and an immutable temperature locked at 1.0. This wiki covers the complete OpenAI-compatible API integration including model selection, tool calling, pricing, error handling, and verified live test results. Use this guide to migrate from deprecated K2 series models and optimize your agentic applications.</p>
+</div>
+
+<details class="my-6 group" open>
+  <summary class="cursor-pointer text-emerald-400 font-semibold list-none flex items-center gap-2 select-none">
+    <span class="transition-transform group-open:rotate-90">▶</span>
+    Table of Contents
+  </summary>
+  <nav class="mt-3 flex flex-col gap-1 text-sm text-slate-300">
+    <a href="#overview" class="hover:text-emerald-400 transition-colors">1. Overview</a>
+    <a href="#available-models" class="hover:text-emerald-400 transition-colors">2. Available Models</a>
+    <a href="#thinking-mode" class="hover:text-emerald-400 transition-colors">3. Thinking Mode</a>
+    <a href="#temperature-rules" class="hover:text-emerald-400 transition-colors">4. Temperature Rules</a>
+    <a href="#tool-calling-spec" class="hover:text-emerald-400 transition-colors">5. Tool Calling Spec</a>
+    <a href="#context-window" class="hover:text-emerald-400 transition-colors">6. Context Window</a>
+    <a href="#pricing-table" class="hover:text-emerald-400 transition-colors">7. Pricing Table</a>
+    <a href="#error-codes" class="hover:text-emerald-400 transition-colors">8. Error Codes</a>
+    <a href="#best-practices" class="hover:text-emerald-400 transition-colors">9. Best Practices</a>
+    <a href="#code-examples" class="hover:text-emerald-400 transition-colors">10. Code Examples</a>
+    <a href="#verified-live-tests" class="hover:text-emerald-400 transition-colors">11. Verified Live Tests</a>
+    <a href="#appendix-a" class="hover:text-emerald-400 transition-colors">Appendix A: API Endpoints</a>
+    <a href="#appendix-b" class="hover:text-emerald-400 transition-colors">Appendix B: SDK Compatibility</a>
+    <a href="#appendix-c" class="hover:text-emerald-400 transition-colors">Appendix C: Terms & Deprecations</a>
+    <a href="#related" class="hover:text-emerald-400 transition-colors">Related</a>
+  </nav>
+</details>
+
+<h2 id="overview" class="text-2xl font-bold text-white mt-8 mb-4">1. Overview</h2>
+<p class="text-slate-300 mb-4"><strong>Kimi K2.6</strong> is Moonshot AI's latest and most intelligent model (released 2026). It achieves open-source SoTA performance in Agent, code, visual understanding, and general intelligent tasks. Native multimodal architecture supports text, image, and video input. Features thinking/non-thinking modes and handles both dialogue and Agent tasks.</p>
+
+<h3 class="text-xl font-semibold text-slate-200 mt-6 mb-3">Key differentiators</h3>
+<ul class="list-disc list-inside text-slate-300 space-y-1 mb-4">
+  <li>Trillion-parameter scale (MoE architecture for K2 series: 1T total params, 32B activated)</li>
+  <li><strong>256K context window</strong> (262,144 tokens) for K2.6, K2.5, and K2-series</li>
+  <li>Native multimodal (vision + text + video)</li>
+  <li>Deep reasoning with multi-step tool invocation</li>
+  <li>OpenAI-compatible API (<code class="text-emerald-300 bg-slate-800 px-1 py-0.5 rounded text-sm">https://api.moonshot.ai/v1</code>)</li>
+  <li>Automatic context caching (no manual prefix caching needed)</li>
+</ul>
+
+<p class="text-slate-300 mb-4"><strong>K2.5 vs K2.6:</strong> Both share the same 256K context and multimodal capabilities. K2.6 delivers stronger long-horizon coding stability, improved instruction compliance, self-correction, and enhanced Agent autonomy.</p>
+
+<div class="my-4 p-4 rounded-lg bg-amber-500/10 border-l-4 border-amber-500">
+  <p class="m-0 text-amber-100"><strong>Deprecation notice:</strong> <code class="text-amber-200 bg-amber-900/30 px-1 rounded">kimi-k2</code> series discontinued May 25, 2026. <code class="text-amber-200 bg-amber-900/30 px-1 rounded">kimi-latest</code> discontinued Jan 28, 2026. Migrate to <code class="text-amber-200 bg-amber-900/30 px-1 rounded">kimi-k2.6</code>.</p>
+</div>
+
+<h2 id="available-models" class="text-2xl font-bold text-white mt-8 mb-4">2. Available Models</h2>
+
+<h3 class="text-xl font-semibold text-slate-200 mt-6 mb-3">Multi-modal Models</h3>
+<div class="overflow-x-auto mb-6">
+  <table class="w-full text-left border-collapse text-sm">
+    <thead>
+      <tr class="border-b border-slate-700 text-slate-400">
+        <th class="py-2 pr-4">Model</th>
+        <th class="py-2 pr-4">Context</th>
+        <th class="py-2 pr-4">Vision</th>
+        <th class="py-2 pr-4">Video</th>
+        <th class="py-2 pr-4">Thinking</th>
+        <th class="py-2 pr-4">Notes</th>
+      </tr>
+    </thead>
+    <tbody class="text-slate-300">
+      <tr class="border-b border-slate-800">
+        <td class="py-2 pr-4 font-mono text-emerald-300">kimi-k2.6</td>
+        <td class="py-2 pr-4">256K (262,144)</td>
+        <td class="py-2 pr-4">Yes</td>
+        <td class="py-2 pr-4">Yes</td>
+        <td class="py-2 pr-4">Optional (default ON)</td>
+        <td class="py-2 pr-4">Latest flagship. Temperature locked.</td>
+      </tr>
+      <tr class="border-b border-slate-800">
+        <td class="py-2 pr-4 font-mono text-emerald-300">kimi-k2.5</td>
+        <td class="py-2 pr-4">256K (262,144)</td>
+        <td class="py-2 pr-4">Yes</td>
+        <td class="py-2 pr-4">Yes</td>
+        <td class="py-2 pr-4">Optional</td>
+        <td class="py-2 pr-4">Previous flagship.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<details class="my-4 group">
+  <summary class="cursor-pointer text-amber-400 font-semibold list-none flex items-center gap-2 select-none">
+    <span class="transition-transform group-open:rotate-90">▶</span>
+    Kimi K2 Series (Deprecated May 25, 2026)
+  </summary>
+  <div class="mt-3">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-slate-700 text-slate-400">
+            <th class="py-2 pr-4">Model</th>
+            <th class="py-2 pr-4">Context</th>
+            <th class="py-2 pr-4">Speed</th>
+            <th class="py-2 pr-4">Notes</th>
+          </tr>
+        </thead>
+        <tbody class="text-slate-300">
+          <tr class="border-b border-slate-800">
+            <td class="py-2 pr-4 font-mono text-slate-400">kimi-k2-0905-preview</td>
+            <td class="py-2 pr-4">256K</td>
+            <td class="py-2 pr-4">Standard</td>
+            <td class="py-2 pr-4">Enhanced agentic coding</td>
+          </tr>
+          <tr class="border-b border-slate-800">
+            <td class="py-2 pr-4 font-mono text-slate-400">kimi-k2-0711-preview</td>
+            <td class="py-2 pr-4">128K</td>
+            <td class="py-2 pr-4">Standard</td>
+            <td class="py-2 pr-4">Base MoE model</td>
+          </tr>
+          <tr class="border-b border-slate-800">
+            <td class="py-2 pr-4 font-mono text-slate-400">kimi-k2-turbo-preview</td>
+            <td class="py-2 pr-4">256K</td>
+            <td class="py-2 pr-4">60-100 t/s</td>
+            <td class="py-2 pr-4">High-speed variant</td>
+          </tr>
+          <tr class="border-b border-slate-800">
+            <td class="py-2 pr-4 font-mono text-slate-400">kimi-k2-thinking</td>
+            <td class="py-2 pr-4">256K</td>
+            <td class="py-2 pr-4">Standard</td>
+            <td class="py-2 pr-4">Thinking always ON</td>
+          </tr>
+          <tr class="border-b border-slate-800">
+            <td class="py-2 pr-4 font-mono text-slate-400">kimi-k2-thinking-turbo</td>
+            <td class="py-2 pr-4">256K</td>
+            <td class="py-2 pr-4">60-100 t/s</td>
+            <td class="py-2 pr-4">Thinking + speed</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</details>
+
+<h3 class="text-xl font-semibold text-slate-200 mt-6 mb-3">Moonshot V1 Generation Models</h3>
+<div class="overflow-x-auto mb-4">
+  <table class="w-full text-left border-collapse text-sm">
+    <thead>
+      <tr class="border-b border-slate-700 text-slate-400">
+        <th class="py-2 pr-4">Model</th>
+        <th class="py-2 pr-4">Context</th>
+        <th class="py-2 pr-4">Vision</th>
+        <th class="py-2 pr-4">Price Level</th>
+      </tr>
+    </thead>
+    <tbody class="text-slate-300">
+      <tr class="border-b border-slate-800"><td class="py-2 pr-4 font-mono">moonshot-v1-8k</td><td class="py-2 pr-4">8,192</td><td class="py-2 pr-4">No</td><td class="py-2 pr-4">Entry</td></tr>
+      <tr class="border-b border-slate-800"><td class="py-2 pr-4 font-mono">moonshot-v1-32k</td><td class="py-2 pr-4">32,768</td><td class="py-2 pr-4">No</td><td class="py-2 pr-4">Mid</td></tr>
+      <tr class="border-b border-slate-800"><td class="py-2 pr-4 font-mono">moonshot-v1-128k</td><td class="py-2 pr-4">131,072</td><td class="py-2 pr-4">No</td><td class="py-2 pr-4">Premium</td></tr>
+      <tr class="border-b border-slate-800"><td class="py-2 pr-4 font-mono">moonshot-v1-8k-vision-preview</td><td class="py-2 pr-4">8,192</td><td class="py-2 pr-4">Yes</td><td class="py-2 pr-4">Entry</td></tr>
+      <tr class="border-b border-slate-800"><td class="py-2 pr-4 font-mono">moonshot-v1-32k-vision-preview</td><td class="py-2 pr-4">32,768</td><td class="py-2 pr-4">Yes</td><td class="py-2 pr-4">Mid</td></tr>
+      <tr class="border-b border-slate-800"><td class="py-2 pr-4 font-mono">moonshot-v1-128k-vision-preview</td><td class="py-2 pr-4">131,072</td><td class="py-2 pr-4">Yes</td><td class="py-2 pr-4">Premium</td></tr>
+      <tr class="border-b border-slate-800"><td class="py-2 pr-4 font-mono">moonshot-v1-auto</td><td class="py-2 pr-4">128K</td><td class="py-2 pr-4">No</td><td class="py-2 pr-4">Auto-routing</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="my-4 p-4 rounded-lg bg-slate-800/50 border-l-4 border-slate-600 text-slate-300">
+  <p class="m-0"><strong>Note:</strong> V1 models differ <strong>only</strong> in max context length. There is no quality difference.</p>
+</div>
+
+<h2 id="thinking-mode" class="text-
+      </div>
+      <footer class="mt-12 pt-8 border-t border-slate-800 text-sm text-slate-500">
+        <p>Auto-generated by Jarvis Wiki Synthesizer | Slug: <code>kimi-k2-6-master-reference</code></p>
+        
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    document.querySelectorAll('pre code').forEach(b => hljs.highlightElement(b));
+  </script>
+</body>
+</html>
